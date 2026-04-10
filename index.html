@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vmatic Global Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --primary:#38C3EC;
+  --primary-dark:#0ea5e9;
+  --primary-deep:#0284c7;
+  --navy:#0b1c2c;
+  --navy-mid:#112233;
+  --white:#FEFFFE;
+  --card-bg:#f0fbff;
+  --border:rgba(56,195,236,0.2);
+  --shadow:rgba(56,195,236,0.18);
+  --text-muted:#64748b;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Inter',sans-serif;
+  color:var(--navy);
+  background:var(--white);
+  overflow-x:hidden;
+}
+
+/* ── HEADER ────────────────────────────────── */
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:1000;
+  background:rgba(11,28,44,0.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(56,195,236,0.15);
+  padding:0 48px;
+  height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+}
+
+.logo-icon{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,var(--primary),var(--primary-deep));
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+
+.logo-icon svg{width:20px;height:20px;fill:var(--white)}
+
+.logo-text{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:17px;
+  color:var(--white);
+  letter-spacing:-.3px;
+}
+
+.logo-text span{color:var(--primary)}
+
+nav{display:flex;align-items:center;gap:4px}
+
+nav a{
+  color:rgba(255,255,255,0.78);
+  padding:6px 12px;
+  text-decoration:none;
+  font-size:13.5px;
+  font-weight:500;
+  border-radius:6px;
+  transition:all .2s;
+  letter-spacing:.01em;
+}
+
+nav a:hover{
+  color:var(--white);
+  background:rgba(56,195,236,0.15);
+}
+
+nav .nav-cta{
+  background:var(--primary);
+  color:var(--white);
+  padding:7px 16px;
+  margin-left:8px;
+  font-weight:600;
+}
+
+nav .nav-cta:hover{
+  background:var(--primary-dark);
+}
+
+/* ── HERO ───────────────────────────────────── */
+.hero{
+  min-height:100vh;
+  background:var(--navy);
+  color:var(--white);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:120px 40px 80px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Animated grid background */
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(56,195,236,0.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(56,195,236,0.07) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridMove 20s linear infinite;
+}
+
+@keyframes gridMove{
+  0%{background-position:0 0}
+  100%{background-position:60px 60px}
+}
+
+/* Glow orbs */
+.hero::after{
+  content:'';
+  position:absolute;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(56,195,236,0.15) 0%,transparent 70%);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+
+.hero-badge{
+  position:relative;z-index:1;
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(56,195,236,0.1);
+  border:1px solid rgba(56,195,236,0.3);
+  color:var(--primary);
+  font-size:12px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 16px;border-radius:20px;
+  margin-bottom:28px;
+}
+
+.hero-badge::before{
+  content:'';
+  width:6px;height:6px;
+  background:var(--primary);
+  border-radius:50%;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.5;transform:scale(1.4)}
+}
+
+.hero h1{
+  position:relative;z-index:1;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(36px,5.5vw,68px);
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-.03em;
+  margin-bottom:20px;
+  max-width:820px;
+}
+
+.hero h1 span{
+  background:linear-gradient(90deg,var(--primary),#7dd3fc);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-sub{
+  position:relative;z-index:1;
+  font-size:17px;
+  color:rgba(255,255,255,0.65);
+  margin-bottom:40px;
+  letter-spacing:.02em;
+  max-width:500px;
+}
+
+.hero-actions{
+  position:relative;z-index:1;
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  margin-bottom:64px;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:var(--white);
+  padding:14px 32px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  font-size:15px;
+  box-shadow:0 4px 20px rgba(56,195,236,0.35);
+  transition:all .25s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(56,195,236,0.45);
+}
+
+.btn-outline{
+  border:1.5px solid rgba(56,195,236,0.45);
+  color:var(--white);
+  padding:14px 32px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  font-size:15px;
+  transition:all .25s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+
+.btn-outline:hover{
+  background:rgba(56,195,236,0.1);
+  border-color:var(--primary);
+}
+
+.hero-stats{
+  position:relative;z-index:1;
+  display:flex;gap:48px;flex-wrap:wrap;justify-content:center;
+  border-top:1px solid rgba(56,195,236,0.15);
+  padding-top:40px;
+  width:100%;max-width:700px;
+}
+
+.stat-item{text-align:center}
+
+.stat-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:32px;font-weight:700;
+  color:var(--primary);
+  line-height:1;
+  margin-bottom:4px;
+}
+
+.stat-label{
+  font-size:12px;
+  color:rgba(255,255,255,0.5);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+
+/* ── TICKER BANNER ──────────────────────────── */
+.ticker{
+  background:linear-gradient(90deg,var(--primary),var(--primary-dark),var(--primary));
+  color:var(--white);
+  padding:14px 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+
+.ticker-inner{
+  display:inline-block;
+  animation:ticker 30s linear infinite;
+  font-weight:600;
+  font-size:14px;
+  letter-spacing:.04em;
+}
+
+@keyframes ticker{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+.ticker-inner span{margin:0 40px;opacity:.7}
+
+/* ── SECTION BASE ───────────────────────────── */
+section{padding:100px 48px}
+
+.section-label{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--primary);
+  margin-bottom:12px;
+}
+
+.section-label::before{
+  content:'';
+  width:20px;height:2px;
+  background:var(--primary);
+  border-radius:2px;
+}
+
+.section-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(26px,3.5vw,40px);
+  font-weight:700;
+  letter-spacing:-.02em;
+  line-height:1.2;
+  margin-bottom:16px;
+}
+
+.section-desc{
+  font-size:16px;
+  color:var(--text-muted);
+  max-width:560px;
+  line-height:1.7;
+}
+
+.section-header{margin-bottom:52px}
+
+/* ── ABOUT ──────────────────────────────────── */
+#about{
+  background:var(--white);
+  padding-top:100px;
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:64px;
+  align-items:center;
+}
+
+.about-content p{
+  font-size:16px;line-height:1.8;
+  color:#334155;margin-bottom:24px;
+}
+
+.vm-cards{
+  display:grid;gap:20px;
+}
+
+.vm-card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:28px 28px 28px 24px;
+  border-left:4px solid var(--primary);
+  transition:all .25s;
+}
+
+.vm-card:hover{
+  transform:translateX(6px);
+  box-shadow:0 4px 20px var(--shadow);
+}
+
+.vm-card h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:16px;font-weight:700;
+  color:var(--navy);margin-bottom:8px;
+  display:flex;align-items:center;gap:8px;
+}
+
+.vm-card h3 .tag{
+  font-size:10px;
+  background:rgba(56,195,236,0.12);
+  color:var(--primary);
+  padding:2px 8px;border-radius:10px;
+  font-weight:600;letter-spacing:.05em;
+}
+
+.vm-card p{font-size:14px;color:#64748b;line-height:1.6}
+
+/* ── PRODUCTS ───────────────────────────────── */
+#products{
+  background:#f8fcff;
+  border-top:1px solid rgba(56,195,236,0.1);
+  border-bottom:1px solid rgba(56,195,236,0.1);
+}
+
+.product-icons{
+  LeadSure:"\2022";
+}
+
+.grid{display:grid;gap:24px}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+
+.p-card{
+  background:var(--white);
+  border:1px solid rgba(56,195,236,0.18);
+  border-radius:18px;
+  padding:32px 28px;
+  transition:all .3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.p-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--primary),var(--primary-dark));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:.3s;
+}
+
+.p-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 16px 40px var(--shadow);
+  border-color:rgba(56,195,236,0.4);
+}
+
+.p-card:hover::before{transform:scaleX(1)}
+
+.p-icon{
+  width:48px;height:48px;
+  background:linear-gradient(135deg,rgba(56,195,236,0.12),rgba(14,165,233,0.08));
+  border:1px solid rgba(56,195,236,0.2);
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+  font-size:22px;
+}
+
+.p-card h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:18px;font-weight:700;
+  margin-bottom:10px;
+  color:var(--navy);
+}
+
+.p-card p{font-size:14px;color:#64748b;line-height:1.65}
+
+.p-card .learn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:600;
+  color:var(--primary);
+  margin-top:16px;
+  text-decoration:none;
+  letter-spacing:.01em;
+}
+
+/* ── DARK SECTIONS ──────────────────────────── */
+.dark-section{
+  background:var(--navy);
+  color:var(--white);
+  position:relative;
+  overflow:hidden;
+}
+
+.dark-section::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(56,195,236,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(56,195,236,0.04) 1px,transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none;
+}
+
+.dark-section .section-title{color:var(--white)}
+.dark-section .section-desc{color:rgba(255,255,255,0.6)}
+
+.d-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(56,195,236,0.18);
+  border-radius:16px;
+  padding:28px;
+  transition:all .3s;
+  backdrop-filter:blur(4px);
+}
+
+.d-card:hover{
+  background:rgba(56,195,236,0.08);
+  border-color:rgba(56,195,236,0.4);
+  transform:translateY(-4px);
+}
+
+.d-card .p-icon{
+  background:rgba(56,195,236,0.12);
+  border-color:rgba(56,195,236,0.25);
+}
+
+.d-card h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:17px;font-weight:700;
+  margin-bottom:10px;
+  color:var(--white);
+}
+
+.d-card p{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.65}
+
+/* ── ENTERPRISE ─────────────────────────────── */
+#enterprise{background:var(--white)}
+
+/* ── EV SECTION ─────────────────────────────── */
+.ev-card{
+  position:relative;
+}
+
+.ev-badge{
+  position:absolute;top:16px;right:16px;
+  background:rgba(56,195,236,0.15);
+  border:1px solid rgba(56,195,236,0.3);
+  color:var(--primary);
+  font-size:10px;font-weight:700;
+  letter-spacing:.06em;
+  padding:3px 10px;border-radius:10px;
+  text-transform:uppercase;
+}
+
+.ev-card h3{margin-bottom:6px}
+
+/* ── GOVERNMENT ─────────────────────────────── */
+#gov{
+  background:#f8fcff;
+  border-top:1px solid rgba(56,195,236,0.1);
+}
+
+.gov-box{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:center;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:48px;
+  box-shadow:0 4px 30px rgba(11,28,44,0.06);
+}
+
+.gov-visual{
+  background:linear-gradient(135deg,var(--navy),var(--navy-mid));
+  border-radius:16px;
+  height:260px;
+  display:flex;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+
+.gov-visual::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(56,195,236,0.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(56,195,236,0.06) 1px,transparent 1px);
+  background-size:30px 30px;
+}
+
+.gov-visual-text{
+  position:relative;z-index:1;
+  text-align:center;
+  color:var(--white);
+}
+
+.gov-visual-text .big{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:42px;font-weight:800;
+  color:var(--primary);
+  line-height:1;
+}
+
+.gov-visual-text .label{
+  font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.5);
+  margin-top:6px;
+}
+
+.gov-content h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:22px;font-weight:700;
+  margin-bottom:14px;
+  color:var(--navy);
+}
+
+.gov-content p{
+  font-size:15px;line-height:1.75;
+  color:#475569;
+  margin-bottom:20px;
+}
+
+.gov-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(56,195,236,0.1);
+  border:1px solid rgba(56,195,236,0.25);
+  color:var(--primary-deep);
+  font-size:12px;font-weight:600;
+  padding:5px 14px;border-radius:20px;
+  margin-right:8px;margin-bottom:8px;
+}
+
+/* ── CONTACT ────────────────────────────────── */
+#contact{padding:100px 48px}
+
+.contact-inner{
+  max-width:900px;margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:start;
+}
+
+.contact-info .section-title{color:var(--white)}
+.contact-info .section-desc{color:rgba(255,255,255,0.6)}
+
+.contact-items{margin-top:32px}
+
+.contact-item{
+  display:flex;align-items:flex-start;gap:16px;
+  margin-bottom:24px;
+}
+
+.contact-icon{
+  width:44px;height:44px;
+  background:rgba(56,195,236,0.12);
+  border:1px solid rgba(56,195,236,0.25);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  font-size:18px;
+}
+
+.contact-item-text span{
+  display:block;
+  font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);
+  margin-bottom:3px;
+}
+
+.contact-item-text a,
+.contact-item-text p{
+  color:var(--white);
+  text-decoration:none;
+  font-size:15px;font-weight:500;
+}
+
+.contact-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(56,195,236,0.18);
+  border-radius:20px;
+  padding:36px;
+  backdrop-filter:blur(8px);
+}
+
+.contact-card p{
+  font-size:15px;
+  color:rgba(255,255,255,0.7);
+  line-height:1.7;
+  margin-bottom:20px;
+}
+
+.contact-card .btn-primary{
+  width:100%;justify-content:center;
+}
+
+/* ── FOOTER ─────────────────────────────────── */
+footer{
+  background:#060f18;
+  color:var(--white);
+  padding:60px 48px 30px;
+  border-top:1px solid rgba(56,195,236,0.12);
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;
+  margin-bottom:48px;
+}
+
+.footer-brand .logo-text{font-size:18px}
+
+.footer-brand p{
+  font-size:13px;
+  color:rgba(255,255,255,0.45);
+  line-height:1.7;
+  margin-top:14px;
+  max-width:260px;
+}
+
+.footer-col h4{
+  font-size:12px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);
+  margin-bottom:16px;
+}
+
+.footer-col a{
+  display:block;
+  color:rgba(255,255,255,0.65);
+  text-decoration:none;
+  font-size:13.5px;
+  margin-bottom:10px;
+  transition:.2s;
+}
+
+.footer-col a:hover{color:var(--primary)}
+
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:24px;
+  border-top:1px solid rgba(255,255,255,0.07);
+  flex-wrap:wrap;gap:12px;
+}
+
+.footer-bottom p{
+  font-size:12.5px;
+  color:rgba(255,255,255,0.35);
+}
+
+/* ── DIVIDER ────────────────────────────────── */
+.section-divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(56,195,236,0.25),transparent);
+  margin:0 48px;
+}
+
+/* ── RESPONSIVE ─────────────────────────────── */
+@media(max-width:900px){
+  header{padding:0 20px}
+  nav a:not(.nav-cta){display:none}
+  section{padding:72px 24px}
+  .about-grid,.gov-box,.contact-inner{grid-template-columns:1fr;gap:32px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .hero-stats{gap:28px}
+  .section-divider{margin:0 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────── -->
+<header>
+  <a href="#home" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    </div>
+    <div class="logo-text">Vmatic <span>Global</span></div>
+  </a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#bfsi">BFSI</a>
+    <a href="#enterprise">Enterprise</a>
+    <a href="#ev">EV</a>
+    <a href="#gov">Government</a>
+    <a href="#contact" class="nav-cta">Contact Us</a>
+  </nav>
+</header>
+
+<!-- ── HERO ────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-badge">Now Powering Digital India</div>
+  <h1>Unlocking <span>Future Possibilities</span></h1>
+  <p class="hero-sub">AI &bull; EV Infrastructure &bull; BFSI Intelligence &bull; Digital Platforms</p>
+  <div class="hero-actions">
+    <a href="#products" class="btn-primary">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      Explore Products
+    </a>
+    <a href="#contact" class="btn-outline">
+      Get in Touch
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Digital Products</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Industry Verticals</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">EV Charger Models</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">AI</div>
+      <div class="stat-label">Driven Platform</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TICKER ───────────────────────────────── -->
+<div class="ticker">
+  <div class="ticker-inner">
+    Technology Development <span>•</span> AI Solutions <span>•</span> EV Charging <span>•</span> Digital Products <span>•</span> BFSI Intelligence <span>•</span> Enterprise Software <span>•</span> Government Platforms <span>•</span> Technology Development <span>•</span> AI Solutions <span>•</span> EV Charging <span>•</span> Digital Products <span>•</span> BFSI Intelligence <span>•</span> Enterprise Software <span>•</span> Government Platforms &nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+<!-- ── ABOUT ────────────────────────────────── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-content">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">About Us</h2>
+      <p>Vmatic Global Technologies builds scalable digital platforms across EV, BFSI, Government and Enterprise sectors.</p>
+      <p>We are an innovation-led technology company committed to delivering secure, intelligent solutions that shape the next generation of digital infrastructure across India and beyond.</p>
+    </div>
+    <div class="vm-cards">
+      <div class="vm-card">
+        <h3>
+          &#127775; Vision
+          <span class="tag">North Star</span>
+        </h3>
+        <p>To revolutionize digital infrastructure with AI-driven innovation.</p>
+      </div>
+      <div class="vm-card">
+        <h3>
+          &#127919; Mission
+          <span class="tag">Purpose</span>
+        </h3>
+        <p>Deliver secure, scalable and intelligent technology platforms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── PRODUCTS ─────────────────────────────── -->
+<section id="products">
+  <div class="section-header">
+    <div class="section-label">What We Build</div>
+    <h2 class="section-title">Our Digital Products</h2>
+    <p class="section-desc">A suite of intelligent platforms engineered to automate, engage, and scale your business operations.</p>
+  </div>
+  <div class="grid grid-3">
+    <div class="p-card">
+      <div class="p-icon">&#128202;</div>
+      <h3>LeadSure</h3>
+      <p>Lead management and intelligent customer acquisition platform.</p>
+      <a href="#" class="learn">Learn more &#8594;</a>
+    </div>
+    <div class="p-card">
+      <div class="p-icon">&#9989;</div>
+      <h3>TaskSure</h3>
+      <p>Task tracking and workforce productivity management system.</p>
+      <a href="#" class="learn">Learn more &#8594;</a>
+    </div>
+    <div class="p-card">
+      <div class="p-icon">&#128663;</div>
+      <h3>EzyRide</h3>
+      <p>Mobility and ride management digital platform.</p>
+      <a href="#" class="learn">Learn more &#8594;</a>
+    </div>
+    <div class="p-card">
+      <div class="p-icon">&#128172;</div>
+      <h3>Engage</h3>
+      <p>Customer engagement and communication automation suite.</p>
+      <a href="#" class="learn">Learn more &#8594;</a>
+    </div>
+    <div class="p-card">
+      <div class="p-icon">&#128209;</div>
+      <h3>Pulse</h3>
+      <p>Real-time analytics and monitoring dashboard for businesses.</p>
+      <a href="#" class="learn">Learn more &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── BFSI ─────────────────────────────────── -->
+<section id="bfsi" class="dark-section" style="padding:100px 48px">
+  <div class="section-header">
+    <div class="section-label">Financial Intelligence</div>
+    <h2 class="section-title">BFSI Solutions (GeoSight)</h2>
+    <p class="section-desc">Enterprise-grade geospatial intelligence and fraud prevention tools built for banks, NBFCs and financial institutions.</p>
+  </div>
+  <div class="grid grid-3" style="gap:24px">
+    <div class="d-card">
+      <div class="p-icon">&#127759;</div>
+      <h3>IP to Geo Tracking</h3>
+      <p>Real-time IP intelligence for fraud prevention.</p>
+    </div>
+    <div class="d-card">
+      <div class="p-icon">&#128737;</div>
+      <h3>Fraud Detection</h3>
+      <p>Advanced risk monitoring for banks &amp; NBFCs.</p>
+    </div>
+    <div class="d-card">
+      <div class="p-icon">&#128205;</div>
+      <h3>Lat/Long Conversion</h3>
+      <p>Convert coordinates into actionable insights.</p>
+    </div>
+    <div class="d-card">
+      <div class="p-icon">&#128664;</div>
+      <h3>Vehicle Discovery</h3>
+      <p>Track and verify customer vehicle ownership.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── ENTERPRISE ────────────────────────────── -->
+<section id="enterprise">
+  <div class="section-header">
+    <div class="section-label">Business Transformation</div>
+    <h2 class="section-title">Enterprise Software</h2>
+    <p class="section-desc">Custom-built enterprise applications that streamline operations, unify data, and accelerate growth.</p>
+  </div>
+  <div class="grid grid-3">
+    <div class="p-card">
+      <div class="p-icon">&#9881;</div>
+      <h3>ERP</h3>
+      <p>Custom ERP systems for enterprises.</p>
+      <a href="#" class="learn">Learn more &#8594;</a>
+    </div>
+    <div class="p-card">
+      <div class="p-icon">&#128101;</div>
+      <h3>CRM</h3>
+      <p>Customer lifecycle management platforms.</p>
+      <a href="#" class="learn">Learn more &#8594;</a>
+    </div>
+    <div class="p-card">
+      <div class="p-icon">&#128295;</div>
+      <h3>Custom Solutions</h3>
+      <p>Tailored enterprise-grade applications.</p>
+      <a href="#" class="learn">Learn more &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── EV ────────────────────────────────────── -->
+<section id="ev" class="dark-section" style="padding:100px 48px">
+  <div class="section-header">
+    <div class="section-label">Sustainable Mobility</div>
+    <h2 class="section-title">EV Charging Solutions</h2>
+    <p class="section-desc">A comprehensive portfolio of AC and DC electric vehicle charging hardware engineered for reliability and scale.</p>
+  </div>
+  <div class="grid grid-3" style="gap:24px">
+    <div class="d-card ev-card">
+      <span class="ev-badge">AC</span>
+      <div class="p-icon">&#9889;</div>
+      <h3>3.3KW Charger</h3>
+    </div>
+    <div class="d-card ev-card">
+      <span class="ev-badge">AC</span>
+      <div class="p-icon">&#9889;</div>
+      <h3>Bharat AC001</h3>
+    </div>
+    <div class="d-card ev-card">
+      <span class="ev-badge">Hybrid</span>
+      <div class="p-icon">&#9889;</div>
+      <h3>Hybrid Charger</h3>
+    </div>
+    <div class="d-card ev-card">
+      <span class="ev-badge">AC</span>
+      <div class="p-icon">&#9889;</div>
+      <h3>AC Type 2</h3>
+    </div>
+    <div class="d-card ev-card">
+      <span class="ev-badge">DC</span>
+      <div class="p-icon">&#128301;</div>
+      <h3>DC 30KW</h3>
+    </div>
+    <div class="d-card ev-card">
+      <span class="ev-badge">DC</span>
+      <div class="p-icon">&#128301;</div>
+      <h3>DC 60KW</h3>
+    </div>
+  </div>
+</section>
+
+<!-- ── GOVERNMENT ────────────────────────────── -->
+<section id="gov">
+  <div class="section-header">
+    <div class="section-label">Public Sector</div>
+    <h2 class="section-title">Government Systems</h2>
+  </div>
+  <div class="gov-box">
+    <div class="gov-visual">
+      <div class="gov-visual-text">
+        <div class="big">DoPR</div>
+        <div class="label">Uttarakhand</div>
+      </div>
+    </div>
+    <div class="gov-content">
+      <h3>Digital Governance Platform</h3>
+      <p>DoPR Uttarakhand Digital Governance Platform implementation.</p>
+      <p>Delivering citizen-centric digital solutions for state departments, enabling transparent governance, streamlined workflows, and data-driven decision-making at scale.</p>
+      <div>
+        <span class="gov-tag">&#127981; Digital Governance</span>
+        <span class="gov-tag">&#128203; Workflow Automation</span>
+        <span class="gov-tag">&#128200; Analytics</span>
+        <span class="gov-tag">&#9989; Compliance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ───────────────────────────────── -->
+<section id="contact" class="dark-section" style="padding:100px 48px">
+  <div style="max-width:880px;margin:0 auto">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <div class="section-label">Reach Out</div>
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-desc">Ready to transform your business with intelligent technology? Let&rsquo;s start a conversation.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">&#128231;</div>
+            <div class="contact-item-text">
+              <span>Email</span>
+              <a href="mailto:business@vmatic.in">business@vmatic.in</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">&#127760;</div>
+            <div class="contact-item-text">
+              <span>Website</span>
+              <p>www.vmatic.in</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <p>Partner with Vmatic Global Technologies to build future-ready digital infrastructure for your organization. Our team is ready to understand your needs and craft the right solution.</p>
+        <a href="mailto:business@vmatic.in" class="btn-primary">Send Us a Message</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="logo-text">Vmatic <span>Global</span></div>
+      </div>
+      <p>Building scalable digital platforms across EV, BFSI, Government and Enterprise sectors.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="#products">LeadSure</a>
+      <a href="#products">TaskSure</a>
+      <a href="#products">EzyRide</a>
+      <a href="#products">Engage</a>
+      <a href="#products">Pulse</a>
+    </div>
+    <div class="footer-col">
+      <h4>Solutions</h4>
+      <a href="#bfsi">BFSI / GeoSight</a>
+      <a href="#enterprise">Enterprise ERP</a>
+      <a href="#enterprise">CRM</a>
+      <a href="#ev">EV Charging</a>
+      <a href="#gov">Government</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+      <a href="mailto:business@vmatic.in">Email Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&#169; 2026 Vmatic Global Technologies Pvt Ltd. All rights reserved.</p>
+    <p>AI &bull; EV &bull; BFSI &bull; Enterprise &bull; Government</p>
+  </div>
+</footer>
+
+</body>
+</html>
